@@ -20,6 +20,7 @@ app.mount("/static", StaticFiles(directory=os.path.join(Path(__file__).parent,
           "static")), name="static")
 
 # 메모리 기반 활동 데이터베이스
+
 activities = {
     "Chess Club": {
         "description": "전략을 익히고 체스 대회에 참가합니다",
@@ -38,6 +39,42 @@ activities = {
         "schedule": "월요일, 수요일, 금요일 오후 2:00 - 3:00",
         "max_participants": 30,
         "participants": ["john@mergington.edu", "olivia@mergington.edu"]
+    },
+    "Basketball Club": {
+        "description": "농구 기술을 배우고 팀으로 경기합니다",
+        "schedule": "화요일, 목요일 오후 4:00 - 5:30",
+        "max_participants": 15,
+        "participants": ["alex@mergington.edu"]
+    },
+    "Soccer Team": {
+        "description": "축구 훈련 및 리그전에 참여합니다",
+        "schedule": "월요일, 수요일 오후 3:30 - 5:00",
+        "max_participants": 22,
+        "participants": ["david@mergington.edu", "jessica@mergington.edu"]
+    },
+    "Art Studio": {
+        "description": "회화, 조각, 디지털 아트 등 다양한 예술 활동을 합니다",
+        "schedule": "화요일, 금요일 오후 3:30 - 5:00",
+        "max_participants": 16,
+        "participants": ["isabella@mergington.edu"]
+    },
+    "Music Club": {
+        "description": "악기 연주를 배우고 함께 공연합니다",
+        "schedule": "월요일, 수요일 오후 4:00 - 5:00",
+        "max_participants": 20,
+        "participants": ["lucas@mergington.edu", "mia@mergington.edu"]
+    },
+    "Science Club": {
+        "description": "과학 실험과 연구 프로젝트를 진행합니다",
+        "schedule": "목요일, 금요일 오후 3:30 - 5:00",
+        "max_participants": 18,
+        "participants": ["noah@mergington.edu"]
+    },
+    "Debate Team": {
+        "description": "토론 기술을 연습하고 대회에 참가합니다",
+        "schedule": "화요일, 목요일 오후 4:30 - 5:30",
+        "max_participants": 14,
+        "participants": ["ava@mergington.edu", "ethan@mergington.edu"]
     }
 }
 
@@ -59,8 +96,15 @@ def signup_for_activity(activity_name: str, email: str):
     if activity_name not in activities:
         raise HTTPException(status_code=404, detail="활동을 찾을 수 없습니다")
 
+    
     # 대상 활동 조회
     activity = activities[activity_name]
+
+    // # Validate student is not already signed up
+    if email in activities[activity_name]["participants"]:
+        raise HTTPException(status_code=400, detail="이미 신청된 학생입니다")
+    
+
 
     # 학생 추가
     activity["participants"].append(email)
